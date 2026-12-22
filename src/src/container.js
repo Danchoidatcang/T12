@@ -1,12 +1,16 @@
 const config = require('./config');
 const { createPool, createTransactionRunner } = require('./db');
 const UserRepository = require('./repositories/UserRepository');
+const ApplicationRepository = require('./repositories/ApplicationRepository');
 const SessionRepository = require('./repositories/SessionRepository');
 const AuthService = require('./services/AuthService');
+const ApplicationService = require('./services/ApplicationService');
+const MemberService = require('./services/MemberService');
 
 function makeRepositories(db) {
   return {
     userRepository: new UserRepository(db),
+    applicationRepository: new ApplicationRepository(db),
   };
 }
 
@@ -21,6 +25,8 @@ function createContainer({ pool = createPool(), clock = () => new Date() } = {})
       userRepository: repos.userRepository, sessionRepository, clock,
       idleMinutes: config.sessionIdleMinutes, bcryptCost: config.bcryptCost,
     }),
+    applicationService: new ApplicationService(shared),
+    memberService: new MemberService(shared),
   };
 }
 module.exports = { createContainer, makeRepositories };

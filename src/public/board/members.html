@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board: Member | ClubHub</title>
+<link rel="stylesheet" href="/css/clubhub.css">
+<script src="/js/app.js" defer></script>
+</head>
+<body data-screen="S10" class="" data-figma-node="18:756" data-page="board-members">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="board-shell board-member">
+<aside class="sidebar"><div class="side-brand">
+<a class="brand" href="/board/overview.html" aria-label="ClubHub home">Club<span>Hub</span></a><p><strong>Design Club</strong> · Board</p>
+</div>
+<nav class="side-nav" aria-label="Board navigation"><a href="/board/overview.html">Overview</a><a href="/board/members.html" aria-current="page">Member</a><a href="/board/events.html">Events</a><a href="/board/participation.html">Participation</a></nav><a class="side-logout" href="#logout" data-logout=""><img src="/assets/c5c9a0de8c628a3a.svg" alt="" aria-hidden="true">Log out</a></aside><main class="board-main" id="main"><p class="page-message" role="alert" id="page-message" hidden></p>
+<header class="board-heading"><div>
+<p>Board</p>
+<h1>Member</h1>
+</div></header><div class="board-body">
+<section class="panel requests"><div class="panel-heading"><h2>Pending request (<span data-request-count>—</span>)</h2></div>
+<div data-requests></div>
+<p class="empty" data-requests-empty hidden>No pending applications.</p></section><div class="panel member-table">
+<div class="panel-heading"><h2>All members <strong>(—)</strong>
+</h2></div>
+<label class="sr-only" for="member-search">Search name or ID</label><input class="search" id="member-search" type="search" placeholder="Search name or ID" data-member-search><div class="table-wrap"><table class="member-search-table">
+<thead><tr>
+<th scope="col">Full name</th>
+<th scope="col">Student ID</th>
+<th scope="col">Email</th>
+<th scope="col">Joined</th>
+<th scope="col">Event attended</th>
+<th scope="col">Status</th>
+</tr></thead>
+<tbody><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+</table></div>
+<p class="empty" data-search-empty hidden>No member matches your search.</p>
+</div>
+</div></main>
+</div>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>

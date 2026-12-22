@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board: Create event | ClubHub</title>
+<link rel="stylesheet" href="/css/clubhub.css">
+<script src="/js/app.js" defer></script>
+</head>
+<body data-screen="S12" class="board-event-form" data-figma-node="123:146" data-page="board-create-event">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="board-shell ">
+<aside class="sidebar"><div class="side-brand">
+<a class="brand" href="/board/overview.html" aria-label="ClubHub home">Club<span>Hub</span></a><p><strong>Design Club</strong> · Board</p>
+</div>
+<nav class="side-nav" aria-label="Board navigation"><a href="/board/overview.html">Overview</a><a href="/board/members.html">Member</a><a href="/board/events.html" aria-current="page">Events</a><a href="/board/participation.html">Participation</a></nav><a class="side-logout" href="#logout" data-logout=""><img src="/assets/c5c9a0de8c628a3a.svg" alt="" aria-hidden="true">Log out</a></aside><main class="board-main" id="main"><p class="page-message" role="alert" id="page-message" hidden></p>
+<header class="board-heading"><div>
+<p>Board / <a href="/board/events.html">Events</a></p>
+<h1>Create event</h1>
+</div></header><div class="board-body"><section class="panel"><form inert="" class="event-form" method="post" action="#" data-form="event">
+<div class="form-field">
+<label for="eventName">Event name</label><input type="text" id="eventName" name="eventName" required aria-describedby="eventName-error" maxlength="100"><p class="field-error" id="eventName-error" aria-live="polite" hidden=""></p>
+</div>
+<div class="form-grid">
+<div class="form-field">
+<label for="date">Date</label><input type="date" id="date" name="date" required aria-describedby="date-error"><p class="field-error" id="date-error" aria-live="polite" hidden=""></p>
+</div>
+<div class="form-field">
+<label for="time">Time (Vietnam, UTC+7)</label><input type="time" id="time" name="time" required aria-describedby="time-error"><p class="field-error" id="time-error" aria-live="polite" hidden=""></p>
+</div>
+</div>
+<div class="form-field">
+<label for="place">Place</label><input type="text" id="place" name="place" required aria-describedby="place-error" maxlength="100"><p class="field-error" id="place-error" aria-live="polite" hidden=""></p>
+</div>
+<div class="form-field">
+<label for="capacity">Capacity</label><input type="number" id="capacity" name="capacity" required aria-describedby="capacity-error" min="1" step="1"><p class="field-error" id="capacity-error" aria-live="polite" hidden=""></p>
+</div>
+<div class="form-field">
+<label for="description">Description</label><textarea id="description" name="description" aria-describedby="description-error"></textarea><p class="field-error" id="description-error" aria-live="polite" hidden=""></p>
+</div>
+<div class="form-actions">
+<button type="submit" class="button">Create event</button><a href="/board/events.html" class="button secondary">Discard</a>
+</div>
+</form>
+<noscript>Enable JavaScript to use ClubHub.</noscript></section></div></main>
+</div>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>

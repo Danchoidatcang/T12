@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member: Record | ClubHub</title>
+<link rel="stylesheet" href="/css/clubhub.css">
+<script src="/js/app.js" defer></script>
+</head>
+<body data-screen="S07" class="member-ui" data-figma-node="13:195" data-page="member-record">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header member-header"><a class="brand" href="/index.html" aria-label="ClubHub home">Club<span>Hub</span></a><nav class="main-nav" aria-label="Member navigation"><a href="/member/events.html">Events</a><a href="/member/record.html" aria-current="page">Record</a><a href="/member/profile.html">Profile</a></nav><div class="user-info">
+<span data-user-name></span><small><span data-role></span> · <a href="#logout" data-logout>Log out</a></small>
+</div></header><main id="main" class="member-content record-layout"><p class="page-message" role="alert" id="page-message" hidden></p>
+<h1>Record</h1>
+<div class="record-grid">
+<section class="kpi-grid stacked-kpis" aria-label="Summary"><div class="kpi">
+<span>Event attended</span><strong>—</strong>
+</div>
+<div class="kpi">
+<span>Attendance rate</span><strong>—</strong>
+</div>
+<div class="kpi">
+<span>Upcoming registration</span><strong data-reg-total>—</strong>
+</div></section><div class="record-tables">
+<section class="panel "><h2>My registrations</h2>
+<div class="table-wrap"><table class="registration-table">
+<thead><tr>
+<th scope="col">Event</th>
+<th scope="col">Date</th>
+<th scope="col">Status</th>
+<th scope="col">Action</th>
+</tr></thead>
+<tbody><tr><td colspan="4" class="empty">Loading…</td></tr></tbody>
+</table></div></section><section class="panel "><h2>Participation history</h2>
+<div class="table-wrap"><table class="">
+<thead><tr>
+<th scope="col">Event</th>
+<th scope="col">Date</th>
+<th scope="col">Attendance</th>
+</tr></thead>
+<tbody><tr><td colspan="3" class="empty">Loading…</td></tr></tbody>
+</table></div></section>
+</div>
+</div></main>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>

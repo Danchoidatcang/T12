@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board: Overview | ClubHub</title>
+<link rel="stylesheet" href="/css/clubhub.css">
+<script src="/js/app.js" defer></script>
+</head>
+<body data-screen="S09" class="" data-figma-node="15:525" data-page="board-overview">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="board-shell ">
+<aside class="sidebar"><div class="side-brand">
+<a class="brand" href="/board/overview.html" aria-label="ClubHub home">Club<span>Hub</span></a><p><strong>Design Club</strong> · Board</p>
+</div>
+<nav class="side-nav" aria-label="Board navigation"><a href="/board/overview.html" aria-current="page">Overview</a><a href="/board/members.html">Member</a><a href="/board/events.html">Events</a><a href="/board/participation.html">Participation</a></nav><a class="side-logout" href="#logout" data-logout=""><img src="/assets/c5c9a0de8c628a3a.svg" alt="" aria-hidden="true">Log out</a></aside><main class="board-main" id="main"><p class="page-message" role="alert" id="page-message" hidden></p>
+<header class="board-heading"><div>
+<p>Board</p>
+<h1>Overview</h1>
+</div>
+<a href="/board/create-event.html" class="button">Create event</a></header><div class="board-body">
+<section class="kpi-grid four" aria-label="Summary"><div class="kpi">
+<span>Pending request</span><strong data-request-count>—</strong>
+</div>
+<div class="kpi">
+<span>Members</span><strong>—</strong>
+</div>
+<div class="kpi">
+<span>Next event registered</span><strong>—</strong>
+</div>
+<div class="kpi dark-kpi">
+<span>Avg. attendance rate</span><strong>—</strong>
+</div></section><div class="split-panels overview-panels">
+<section class="panel requests"><div class="panel-heading"><h2>Membership request</h2></div>
+<div data-requests></div>
+<p class="empty" data-requests-empty hidden>No pending applications.</p></section><section class="panel "><h2>Upcoming events</h2>
+<div data-overview-events></div></section>
+</div>
+</div></main>
+</div>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>

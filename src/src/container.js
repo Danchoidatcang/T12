@@ -9,6 +9,8 @@ const AuthService = require('./services/AuthService');
 const ApplicationService = require('./services/ApplicationService');
 const MemberService = require('./services/MemberService');
 const EventService = require('./services/EventService');
+const RegistrationService = require('./services/RegistrationService');
+const ReportService = require('./services/ReportService');
 
 function makeRepositories(db) {
   return {
@@ -33,6 +35,8 @@ function createContainer({ pool = createPool(), clock = () => new Date() } = {})
     applicationService: new ApplicationService(shared),
     memberService: new MemberService(shared),
     eventService: new EventService(shared),
+    registrationService: new RegistrationService(shared),
+    reportService: new ReportService(shared),
   };
 }
 module.exports = { createContainer, makeRepositories };

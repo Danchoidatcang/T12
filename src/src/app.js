@@ -4,6 +4,7 @@ const cookieParser = require('cookie-parser');
 const { createAuthMiddleware, PUBLIC_DIR } = require('./middleware/auth');
 const errorHandler = require('./middleware/errorHandler');
 const authController = require('./controllers/authController');
+const applicationController = require('./controllers/applicationController');
 
 function createApp(container) {
   const app = express();
@@ -12,6 +13,7 @@ function createApp(container) {
   app.use(cookieParser());
 
   app.use('/api/auth', authController(container, auth));
+  app.use('/api/applications', applicationController(container, auth));
   app.use('/api', (req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Not found.' }));
 
   const send = (file) => (req, res) => res.sendFile(path.join(PUBLIC_DIR, file));

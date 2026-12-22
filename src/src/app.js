@@ -5,6 +5,7 @@ const { createAuthMiddleware, PUBLIC_DIR } = require('./middleware/auth');
 const errorHandler = require('./middleware/errorHandler');
 const authController = require('./controllers/authController');
 const applicationController = require('./controllers/applicationController');
+const eventController = require('./controllers/eventController');
 
 function createApp(container) {
   const app = express();
@@ -14,6 +15,9 @@ function createApp(container) {
 
   app.use('/api/auth', authController(container, auth));
   app.use('/api/applications', applicationController(container, auth));
+  const events = eventController(container, auth);
+  app.use('/api/events', events.publicRouter);
+  app.use('/api/admin/events', events.adminRouter);
   app.use('/api', (req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Not found.' }));
 
   const send = (file) => (req, res) => res.sendFile(path.join(PUBLIC_DIR, file));

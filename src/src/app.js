@@ -6,6 +6,7 @@ const errorHandler = require('./middleware/errorHandler');
 const authController = require('./controllers/authController');
 const applicationController = require('./controllers/applicationController');
 const eventController = require('./controllers/eventController');
+const registrationController = require('./controllers/registrationController');
 
 function createApp(container) {
   const app = express();
@@ -18,6 +19,7 @@ function createApp(container) {
   const events = eventController(container, auth);
   app.use('/api/events', events.publicRouter);
   app.use('/api/admin/events', events.adminRouter);
+  app.use('/api', registrationController(container, auth));
   app.use('/api', (req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Not found.' }));
 
   const send = (file) => (req, res) => res.sendFile(path.join(PUBLIC_DIR, file));

@@ -1,0 +1,27 @@
+const path = require('path');
+const express = require('express');
+const cookieParser = require('cookie-parser');
+const { createAuthMiddleware, PUBLIC_DIR } = require('./middleware/auth');
+const errorHandler = require('./middleware/errorHandler');
+const authController = require('./controllers/authController');
+
+function createApp(container) {
+  const app = express();
+  const auth = createAuthMiddleware(container.authService);
+  app.use(express.json());
+  app.use(cookieParser());
+
+  app.use('/api/auth', authController(container, auth));
+  app.use('/api', (req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Not found.' }));
+
+  const send = (file) => (req, res) => res.sendFile(path.join(PUBLIC_DIR, file));
+  app.get('/apply.html', auth.pageGuard('GUEST'), send('apply.html'));
+  app.get('/application-status.html', auth.pageGuard(['GUEST', 'MEMBER']), send('application-status.html'));
+  app.use('/member', auth.pageGuard('MEMBER'), express.static(path.join(PUBLIC_DIR, 'member')));
+  app.use('/board', auth.pageGuard('CLUB_ADMIN'), express.static(path.join(PUBLIC_DIR, 'board')));
+  app.use(express.static(PUBLIC_DIR, { index: 'index.html' }));
+
+  app.use(errorHandler);
+  return app;
+}
+module.exports = { createApp };

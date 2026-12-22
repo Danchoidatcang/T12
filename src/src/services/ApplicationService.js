@@ -15,7 +15,7 @@ class ApplicationService {
     if (await this.applicationRepository.findPendingByApplicant(userId)) throw new PendingApplicationExistsException();
     const app = new MembershipApplication({
       applicantId: userId, studentId: studentId.trim(), universityEmail: universityEmail.trim(),
-      message: (message || '').trim() || null, submittedAt: this.clock(),
+      message: String(message || '').trim() || null, submittedAt: this.clock(),
     });
     try {
       await this.applicationRepository.save(app);
